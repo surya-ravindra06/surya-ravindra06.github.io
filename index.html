@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ravindra Telidevara | AI & Learning Sciences Researcher</title>
-    <meta name="description" content="Portfolio of Ravindra Telidevara. Researcher in RL-guided alignment, LLM reasoning, and constrained optimization. AAAI'26 Oral Author.">
-    
+
+    <meta name="description" content="Portfolio of Ravindra Telidevara. Research in RL-guided alignment, LLM reasoning, and reliability. AAAI 2026 Oral Author.">
+
     <style>
         :root {
             --bg-color: #0a0a0a;
             --card-bg: #171717;
             --text-primary: #ededed;
             --text-secondary: #a1a1aa;
-            --accent: #3b82f6; /* Blue */
+            --accent: #3b82f6;
             --accent-glow: rgba(59, 130, 246, 0.15);
             --border: #333333;
             --font-main: system-ui, -apple-system, sans-serif;
@@ -25,28 +26,25 @@
             color: var(--text-primary);
             font-family: var(--font-main);
             line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
         }
 
-        /* Layout Utility */
         .container {
             max-width: 900px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        a { color: var(--accent); text-decoration: none; transition: 0.2s; }
-        a:hover { text-decoration: underline; color: #60a5fa; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
 
-        /* Navigation */
         nav {
             position: sticky;
             top: 0;
             background: rgba(10, 10, 10, 0.85);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
-            z-index: 100;
             padding: 15px 0;
+            z-index: 100;
         }
 
         .nav-content {
@@ -55,429 +53,256 @@
             align-items: center;
         }
 
-        .nav-logo { font-weight: 700; font-size: 1.2rem; color: var(--text-primary); }
-        
+        .nav-logo { font-weight: 700; }
         .nav-links { display: flex; gap: 20px; font-size: 0.9rem; }
         .nav-links a { color: var(--text-secondary); }
-        .nav-links a:hover { color: var(--text-primary); text-decoration: none; }
 
-        /* Sections */
-        section { padding: 60px 0; border-bottom: 1px solid var(--border); }
-        section:last-child { border-bottom: none; }
-
-        h2 {
-            font-size: 1.5rem;
-            margin-bottom: 30px;
-            color: var(--text-primary);
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border);
         }
-        
-        h3 { font-size: 1.15rem; margin-bottom: 5px; color: var(--text-primary); }
 
-        /* Hero Section */
-        .hero { padding: 80px 0 60px; }
-        .hero h1 { font-size: 3rem; margin-bottom: 15px; letter-spacing: -0.02em; line-height: 1.1; }
-        .hero .tagline { font-size: 1.25rem; color: var(--text-secondary); max-width: 600px; margin-bottom: 25px; }
-        
+        h1 { font-size: 3rem; margin-bottom: 15px; }
+        h2 { font-size: 1.5rem; margin-bottom: 25px; }
+        h3 { font-size: 1.1rem; margin-bottom: 5px; }
+
+        .hero {
+            padding: 80px 0 60px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin-bottom: 25px;
+        }
+
         .hero-stats {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             flex-wrap: wrap;
             margin-bottom: 30px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: var(--text-secondary);
         }
-        
+
         .stat-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
             background: var(--card-bg);
+            border: 1px solid var(--border);
             padding: 6px 12px;
             border-radius: 6px;
-            border: 1px solid var(--border);
         }
 
-        /* Buttons */
-        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
         .btn {
-            display: inline-block;
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: 8px;
             font-weight: 500;
-            text-decoration: none;
-            transition: 0.2s;
         }
-        .btn-primary { background: var(--text-primary); color: var(--bg-color); }
-        .btn-primary:hover { background: #ffffff; transform: translateY(-1px); text-decoration: none; }
-        .btn-outline { border: 1px solid var(--border); color: var(--text-primary); background: transparent; }
-        .btn-outline:hover { border-color: var(--text-secondary); background: var(--card-bg); text-decoration: none; }
 
-        /* Cards & Timeline */
+        .btn-primary {
+            background: var(--text-primary);
+            color: var(--bg-color);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
         .card {
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 24px;
             margin-bottom: 20px;
-            transition: transform 0.2s ease, border-color 0.2s;
         }
-        .card:hover { border-color: var(--text-secondary); }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), transparent);
+            border-color: rgba(59,130,246,0.3);
+        }
 
         .job-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
             gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
         }
 
-        .job-title { font-weight: 600; color: var(--text-primary); }
-        .job-company { color: var(--accent); }
-        .job-meta { font-size: 0.85rem; color: var(--text-secondary); text-align: right; }
+        .job-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
 
-        .card ul { list-style: none; padding: 0; margin-top: 15px; }
-        .card li {
-            position: relative;
-            padding-left: 20px;
-            margin-bottom: 8px;
+        ul { list-style: none; margin-top: 12px; }
+        li {
             color: var(--text-secondary);
             font-size: 0.95rem;
+            margin-bottom: 8px;
+            padding-left: 18px;
+            position: relative;
         }
-        .card li::before {
+
+        li::before {
             content: "▹";
             position: absolute;
             left: 0;
             color: var(--accent);
         }
 
-        /* Tags */
-        .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 15px; }
-        .tag {
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 20px;
-            background: rgba(255,255,255,0.05);
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
             color: var(--text-secondary);
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .tag.featured { background: var(--accent-glow); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3); }
-
-        /* Featured Highlight Box */
-        .highlight-box {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(10, 10, 10, 0) 100%);
-            border: 1px solid rgba(59, 130, 246, 0.3);
         }
 
-        /* Achievements Grid */
-        .achievements-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        /* Footer */
-        footer { padding: 40px 0; text-align: center; color: var(--text-secondary); font-size: 0.9rem; }
-        
-        /* Mobile Tweaks */
         @media (max-width: 600px) {
-            .hero h1 { font-size: 2.2rem; }
-            .job-header { flex-direction: column; }
-            .job-meta { text-align: left; margin-top: 4px; }
-            .nav-links { display: none; } /* Hide nav links on very small screens for cleanliness */
+            h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
         }
     </style>
 </head>
+
 <body>
 
-    <nav>
-        <div class="container nav-content">
-            <div class="nav-logo">Ravindra T.</div>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#research">Research</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#leadership">Leadership</a>
+<nav>
+    <div class="container nav-content">
+        <div class="nav-logo">Ravindra T.</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#research">Research</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+
+<section class="hero">
+    <h1>Ravindra Telidevara</h1>
+    <div class="tagline">
+        Researcher working on RL-guided alignment, LLM reasoning, and learning-driven feedback for reliable AI systems.
+    </div>
+
+    <div class="hero-stats">
+        <div class="stat-badge">AAAI 2026 Oral Author</div>
+        <div class="stat-badge">Patent Filed (PayPal)</div>
+        <div class="stat-badge">Top 0.03% Amazon ML Challenge</div>
+    </div>
+
+    <div class="btn-group">
+        <a href="mailto:suryaravindra01@gmail.com" class="btn btn-primary">Contact</a>
+        <a href="https://scholar.google.com/citations?user=xsbsYnkAAAAJ&hl=en" class="btn btn-outline" target="_blank">Google Scholar</a>
+        <a href="https://github.com/surya-ravindra06" class="btn btn-outline" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/ravindra-telidevara/" class="btn btn-outline" target="_blank">LinkedIn</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2>About</h2>
+    <p style="color: var(--text-secondary);">
+        I am a final-year undergraduate at IIIT Hyderabad (CGPA 8.29/10). My work is motivated by a core challenge in modern AI: while current language models are fluent, they often struggle with dependable reasoning under real-world constraints.
+    </p>
+    <p style="color: var(--text-secondary); margin-top: 15px;">
+        Across industry and academic research roles at PayPal, Microsoft Research, and TCS Research, my focus has shifted from implementation toward post-training optimization and alignment. I am particularly interested in how reinforcement learning and learning sciences can be used to structure feedback for safer, more reliable reasoning systems, especially in high-stakes domains such as healthcare and education.
+    </p>
+</section>
+
+<section id="research">
+    <h2>Research Highlights</h2>
+
+    <div class="card highlight-box">
+        <div class="job-header">
+            <div>
+                <h3>
+                    <a href="https://arxiv.org/pdf/2502.10307" target="_blank">
+                        SPIRIT: Short-term Prediction of Solar IRradiance
+                    </a>
+                </h3>
+                <div class="job-meta">AAAI 2026 (Oral), AI4ES Workshop · First Author</div>
             </div>
         </div>
-    </nav>
 
-    <main class="container">
-        <section class="hero">
-            <h1>Ravindra Telidevara</h1>
-            <div class="tagline">
-                Researcher focusing on RL-guided alignment, LLM reasoning, and Learning Sciences.
-            </div>
-            
-            <div class="hero-stats">
-                <div class="stat-badge">AAAI'26 Oral Author</div>
-                <div class="stat-badge">Patent Filed (PayPal)</div>
-                <div class="stat-badge">Top 0.03% Amazon ML Challenge</div>
-            </div>
+        <ul>
+            <li>Proposed a multimodal zero-shot forecasting framework combining vision transformers with physical signals.</li>
+            <li>Improved cross-location generalization by 70% while reducing historical data requirements from 10 years to 1 year.</li>
+        </ul>
 
-            <div class="btn-group">
-                <a href="mailto:suryaravindra01@gmail.com" class="btn btn-primary">Contact Me</a>
-                <!-- <a href="Ravindra_Resume.pdf" class="btn btn-outline" target="_blank">Download Resume</a> -->
-                <a href="https://github.com/surya-ravindra06" class="btn btn-outline" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/ravindra-telidevara/" class="btn btn-outline" target="_blank">LinkedIn</a>
-            </div>
-        </section>
+        <div class="btn-group" style="margin-top: 15px;">
+            <a href="https://arxiv.org/pdf/2502.10307" class="btn btn-outline" target="_blank">Paper</a>
+            <a href="https://github.com/surya-ravindra06/SPIRIT-Official" class="btn btn-outline" target="_blank">Code</a>
+        </div>
+    </div>
+</section>
 
-        <section id="about">
-            <h2>About</h2>
-            <p style="color: var(--text-secondary); margin-bottom: 20px;">
-                I am a final-year undergraduate at <strong>IIIT Hyderabad</strong> (CGPA 8.29/10, ML CG 9.14/10). My work is driven by a central observation: while current LLMs are fluent, they often struggle with verifiable reasoning under real-world constraints.
-            </p>
-            <p style="color: var(--text-secondary);">
-                My research journey - spanning <strong>PayPal, Microsoft Research, and TCS Research</strong> - has moved from pure implementation to <strong>post-training optimization</strong>. I am currently focused on using <strong>Reinforcement Learning</strong> to align models for safety and privacy, and exploring how ideas from Learning Sciences can structure feedback to improve model reasoning. My goal is to build AI systems that are not just knowledgeable, but reliable enough for high-stakes deployment in healthcare and education.
-            </p>
-        </section>
+<section id="experience">
+    <h2>Experience</h2>
 
-        <section id="research">
-            <h2>Research Highlights</h2>
-            
-            <div class="card highlight-box">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">SPIRIT: Short-term Prediction of solar IRradIance</div>
-                        <div class="job-company">AAAI 2026 (Oral) - AI4ES Workshop</div>
-                    </div>
-                    <div class="job-meta">First Author</div>
-                </div>
-                <p style="color: var(--text-secondary); margin-bottom: 10px; font-size: 0.95rem;">
-                    Co-developed with <strong>Microsoft Research</strong> & PreCog Lab. A multimodal zero-shot forecasting model combining vision transformers and physics signals.
-                </p>
-                <ul>
-                    <li>Improved cross-location generalization by <strong>70%</strong> over strong baselines.</li>
-                    <li>Reduced historical data requirements from 10 years to 1 year, enabling deployment in low-data markets.</li>
-                </ul>
-                <div class="tags">
-                    <span class="tag featured">Computer Vision</span>
-                    <span class="tag featured">Physics-ML</span>
-                    <span class="tag featured">Foundation Models</span>
-                </div>
-            </div>
+    <div class="card">
+        <h3>Machine Learning Engineer · PayPal Research</h3>
+        <div class="job-meta">Bangalore · Jul 2025 – Present</div>
+        <ul>
+            <li>Designed and deployed LLM-driven workflow automation for fraud investigation.</li>
+            <li>Built early fraud trend detection pipelines achieving 99.7% accuracy with perfect recall.</li>
+        </ul>
+    </div>
 
-            <div class="card">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Fraud-Specialized Evaluation Metric</div>
-                        <div class="job-company">Patent Filed at PayPal</div>
-                    </div>
-                    <div class="job-meta">2024</div>
-                </div>
-                <p style="color: var(--text-secondary); margin-bottom: 10px; font-size: 0.95rem;">
-                    Developed during my internship to quantify completeness in noisy text summarization.
-                </p>
-                <ul>
-                    <li>Designed an embedding-based metric capturing both precision and coverage of extracted fraud signals.</li>
-                    <li>Adopted across the fraud analytics organization; presented at PayPal's internal ML conference in Singapore.</li>
-                </ul>
-            </div>
-        </section>
+    <div class="card">
+        <h3>Research Intern (Clinical NLP) · UCSB & UCSC</h3>
+        <div class="job-meta">Remote · Jul 2025 – Present</div>
+        <ul>
+            <li>Developing compact reasoning-focused small language models under strict privacy constraints.</li>
+        </ul>
+    </div>
 
-        <section id="experience">
-            <h2>Experience</h2>
+    <div class="card">
+        <h3>Research Intern (Privacy & Unlearning) · TCS Research</h3>
+        <div class="job-meta">Hyderabad · May 2025 – Jul 2025</div>
+        <ul>
+            <li>Reformulated unlearning as a constrained RL problem, retaining 87% downstream utility.</li>
+        </ul>
+    </div>
+</section>
 
-            <div class="card">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Machine Learning Engineer (Credit Fraud Team)</div>
-                        <div class="job-company">PayPal Research</div>
-                    </div>
-                    <div class="job-meta">Bangalore | July 2025 - Present</div>
-                </div>
-                <ul>
-                    <li>Designed and deployed an <strong>LLM-driven workflow automation system</strong> for fraud investigation, significantly reducing manual review time.</li>
-                    <li>Built a trend fingerprinting pipeline using <strong>TabPFN</strong> with <strong>99.7% accuracy</strong> and <strong>100% recall</strong>, enabling early detection of emerging fraud patterns.</li>
-                </ul>
-            </div>
+<section id="projects">
+    <h2>Selected Projects</h2>
 
-            <div class="card">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Research Intern (Clinical NLP)</div>
-                        <div class="job-company">DataUnite (UCSB & UCSC)</div>
-                    </div>
-                    <div class="job-meta">Remote | July 2025 - Present</div>
-                </div>
-                <ul>
-                    <li>Collaborating with <strong>Prof. Trinabh Gupta</strong> and <strong>Prof. Ishtiyaque Ahmed</strong> on extracting patient status indicators from implicit clinical notes.</li>
-                    <li>Building a <strong>compact sub-1GB small-LM pipeline</strong> optimized for reasoning capabilities under strict compute and privacy constraints. Under Review at ISPOR'26.</li>
-                </ul>
-            </div>
+    <div class="card">
+        <h3>Fairness-Aware Knowledge Graph Embeddings</h3>
+        <ul>
+            <li>Reduced gender bias in profession prediction by 56% while preserving link prediction accuracy.</li>
+        </ul>
+    </div>
 
-            <div class="card">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Research Intern (Privacy & Unlearning)</div>
-                        <div class="job-company">TCS Research</div>
-                    </div>
-                    <div class="job-meta">Hyderabad | May 2025 - July 2025</div>
-                </div>
-                <ul>
-                    <li>Reframed unlearning as a <strong>constrained RL problem</strong> to remove sensitive data while retaining <strong>87% of downstream utility</strong>.</li>
-                    <li>Designed policy-driven anonymization frameworks that strengthen privacy guarantees without degrading model performance.</li>
-                </ul>
-            </div>
+    <div class="card">
+        <h3>Scalable Wikipedia Search Engine</h3>
+        <ul>
+            <li>Implemented sparse indexing and ranking for a 64GB corpus with sub-1.4s latency.</li>
+        </ul>
+    </div>
+</section>
 
-            <div class="card">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Research Collaborator</div>
-                        <div class="job-company">Microsoft Research India & PreCog Lab</div>
-                    </div>
-                    <div class="job-meta">Remote | Sept 2024 - Sept 2025</div>
-                </div>
-                <ul>
-                    <li>Worked with <strong>Dr. Srinivasan Iyengar</strong> and <strong>Prof. Ponnurangam Kumaraguru</strong> on the SPIRIT solar forecasting project.</li>
-                    <li>Led the end-to-end research cycle from hypothesis formulation to ablation studies and open-sourcing the framework.</li>
-                </ul>
-            </div>
+<footer>
+    <p>
+        © <span id="year"></span> Ravindra Telidevara ·
+        <a href="mailto:suryaravindra01@gmail.com">suryaravindra01@gmail.com</a>
+    </p>
+</footer>
 
-            <div class="card">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Machine Learning Intern</div>
-                        <div class="job-company">PayPal Research</div>
-                    </div>
-                    <div class="job-meta">Bangalore | May 2024 - Aug 2024</div>
-                </div>
-                <ul>
-                    <li>Selected as the sole candidate from <strong>436 applicants</strong>.</li>
-                    <li>Developed a summarization and clustering system for millions of noisy agent notes using fine-tuned LLaMA and LoRA.</li>
-                    <li>Invented the patent-filed metric mentioned in the Research Highlights.</li>
-                </ul>
-            </div>
+</main>
 
-            <div class="card">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Project Intern (SustainMeter)</div>
-                        <div class="job-company">SERC, IIIT Hyderabad</div>
-                    </div>
-                    <div class="job-meta">Hyderabad | Jan 2024 - Dec 2024</div>
-                </div>
-                <ul>
-                    <li>Built <strong>SustainMeter</strong>, a real-time observability platform tracking CO2 emissions and hardware activity for AI workloads.</li>
-                    <li>Designed a client-server pipeline with Elasticsearch analytics, reducing manual monitoring effort by <strong>40%</strong>.</li>
-                </ul>
-            </div>
-        </section>
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
-        <section id="projects">
-            <h2>Technical Projects</h2>
-            
-            <div class="achievements-grid">
-                <div class="card">
-                    <h3>Wiki Search Engine</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 15px;">
-                        Scalable information retrieval system for a 64GB Wikipedia dump.
-                    </p>
-                    <ul>
-                        <li>Implemented efficient sparse indexing and TF-IDF ranking.</li>
-                        <li>Achieved <strong>MAP of 0.91</strong> on benchmarks.</li>
-                        <li>Optimized for <strong>sub-1.4s query latency</strong> on large corpora.</li>
-                    </ul>
-                    <div class="tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">PyTorch</span>
-                        <span class="tag">IR Systems</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h3>No Strings Attached (KGE)</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 15px;">
-                        Fairness-aware Knowledge Graph Embeddings.
-                    </p>
-                    <ul>
-                        <li>Multi-objective framework to suppress gender bias in profession prediction.</li>
-                        <li>Reduced measured bias by <strong>56%</strong> on FB15k-237.</li>
-                        <li>Maintained link-prediction performance (validated via MRR/Hits@10).</li>
-                    </ul>
-                    <div class="tags">
-                        <span class="tag">Fairness</span>
-                        <span class="tag">Graph Neural Networks</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="achievements">
-            <h2>Achievements</h2>
-            <div class="card">
-                <ul>
-                    <li><strong>Amazon ML Challenge 2024:</strong> Ranked in the <strong>top 0.03%</strong> (Top 25 out of 18,000+ teams) nationally with a hybrid vision-OCR pipeline.</li>
-                    <li><strong>Megathon 2023 Winner:</strong> Secured <strong>1st place</strong> among 5,000+ participants for a real-time medical QA system powered by RAG.</li>
-                    <li><strong>Dean's Merit List:</strong> Awarded for academic excellence, ranking in the top 5% of the batch in 3 semesters.</li>
-                    <li><strong>JEE Main:</strong> Secured <strong>99.9 percentile</strong> score, leading to admission at IIIT Hyderabad.</li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="leadership">
-            <h2>Leadership & Service</h2>
-            <div class="achievements-grid">
-                <div class="card">
-                    <h3>Teaching Assistant</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
-                        Machine Learning (Undergraduate)
-                    </p>
-                    <ul>
-                        <li>Supported large ML cohorts across two semesters.</li>
-                        <li>Conducted workshops on <strong>LLM training and alignment</strong>.</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h3>Student Placement Coordinator</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
-                        IIIT Hyderabad
-                    </p>
-                    <ul>
-                        <li>Managed on-campus hiring for the batch, coordinating with 40+ companies under tight logistical constraints.</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h3>Student Leadership</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
-                        Various Roles
-                    </p>
-                    <ul>
-                        <li><strong>Treasurer, Student Parliament:</strong> Oversaw multi-lakh event budgets.</li>
-                        <li><strong>Logistics Head, E-Cell:</strong> Led institute hackathons.</li>
-                        <li><strong>Sports Secretary:</strong> Managed campus sporting resources.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <footer>
-            <p>&copy; <span id="year"></span> Ravindra Telidevara. Built with focus on Reliability & Reasoning.</p>
-        </footer>
-    </main>
-
-    <script>
-        document.getElementById("year").textContent = new Date().getFullYear();
-        
-        // Smooth scroll adjustment for sticky nav
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                const navHeight = document.querySelector('nav').offsetHeight;
-                
-                window.scrollTo({
-                    top: targetElement.offsetTop - navHeight - 20,
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
 </body>
 </html>
