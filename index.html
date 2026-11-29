@@ -1,873 +1,552 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ravindra Telidevara | AI/ML Engineer & Researcher</title>
-    <meta name="description" content="Ravindra Telidevara is an AI/ML engineer and researcher working on multimodal learning, computer vision, LLMs, and production ML systems.">
-    
-    <style>
-        :root {
-            --bg-color: #0a0a0a;
-            --card-bg: #171717;
-            --text-primary: #ededed;
-            --text-secondary: #a1a1aa;
-            --accent: #3b82f6;
-            --accent-glow: rgba(59, 130, 246, 0.15);
-            --border: #333333;
-            --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ravindra Telidevara | ML Engineer and Researcher</title>
+<meta name="description" content="Ravindra Telidevara: MS student at Carnegie Mellon (LTI). LLM agents, post-training, retrieval, multimodal models and production ML. Previously PayPal and Microsoft Research India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4F6F7;
+    --ink: #15202B;
+    --muted: #56616C;
+    --rule: #D5DBE0;
+    --accent: #2D3FA0;
+    --accent-soft: #E3E7F7;
+    --serif: "Literata", Georgia, serif;
+    --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --gutter: 11rem;
+    --measure: 46rem;
+  }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
 
-        html {
-            scroll-behavior: smooth;
-        }
+  a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            font-family: var(--font-main);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
+  .page { max-width: calc(var(--gutter) + var(--measure) + 4rem); margin: 0 auto; padding: 0 2rem; }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+  /* Top bar */
+  .topbar {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 1.5rem 0; font-size: 0.95rem;
+  }
+  .topbar .mark { font-family: var(--serif); font-weight: 600; color: var(--ink); text-decoration: none; }
+  .topbar nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  .topbar nav a { color: var(--muted); text-decoration: none; }
+  .topbar nav a:hover { color: var(--ink); }
 
-        a {
-            color: var(--accent);
-            text-decoration: none;
-            transition: 0.2s;
-        }
+  /* Hero */
+  .hero { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--rule); }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(2.75rem, 7vw, 5.25rem); line-height: 1.02; letter-spacing: -0.02em;
+    max-width: 12ch;
+  }
+  .hero .lede {
+    margin-top: 1.75rem; max-width: 40rem;
+    font-family: var(--serif); font-size: 1.3rem; line-height: 1.5; color: var(--ink);
+  }
+  .hero .sub { margin-top: 1.75rem; max-width: 40rem; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; margin-top: 1.75rem; font-weight: 500; }
 
-        a:hover {
-            text-decoration: underline;
-            color: #60a5fa;
-        }
+  /* Sections */
+  section { display: grid; grid-template-columns: var(--gutter) minmax(0, var(--measure)); gap: 0 2rem; padding: 3.25rem 0; border-bottom: 1px solid var(--rule); }
+  section > h2 {
+    font-family: var(--serif); font-weight: 500; font-size: 1.35rem; line-height: 1.3;
+    position: sticky; top: 1.5rem; align-self: start;
+  }
+  section > .body > p + p { margin-top: 1rem; }
+  .muted { color: var(--muted); }
 
-        nav {
-            position: sticky;
-            top: 0;
-            background: rgba(10, 10, 10, 0.88);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            z-index: 100;
-            padding: 15px 0;
-        }
+  /* Focus area filter */
+  .filter-intro { color: var(--muted); margin-bottom: 1.1rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip {
+    font: inherit; font-size: 0.95rem; cursor: pointer;
+    padding: 0.4rem 0.85rem; border-radius: 999px;
+    border: 1px solid var(--rule); background: #fff; color: var(--ink);
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .filter-status { margin-top: 1rem; min-height: 1.6em; font-size: 0.95rem; color: var(--muted); }
+  .filter-status button { font: inherit; color: var(--accent); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+  [data-tags] { transition: opacity 0.2s; }
+  body.filtering [data-tags].dim { opacity: 0.25; }
+  body.filtering [data-tags]:not(.dim) h3 { color: var(--accent); }
 
-        .nav-logo {
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: var(--text-primary);
-        }
+  /* Entries */
+  .entry { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 1.5rem; }
+  .entry + .entry { margin-top: 2.25rem; }
+  .entry .when { color: var(--muted); font-size: 0.92rem; font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
+  .entry h3 { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; line-height: 1.35; transition: color 0.2s; }
+  .entry .role { color: var(--ink); font-weight: 500; }
+  .entry .meta { color: var(--muted); font-size: 0.95rem; }
+  .entry ul { margin-top: 0.65rem; padding-left: 1.1rem; }
+  .entry li { margin-top: 0.4rem; }
+  .entry li::marker { color: var(--accent); }
+  .entry .note { margin-top: 0.6rem; font-size: 0.95rem; color: var(--muted); }
 
-        .nav-links {
-            display: flex;
-            gap: 20px;
-            font-size: 0.9rem;
-        }
+  /* Stacked items without a date column */
+  .item + .item { margin-top: 1.9rem; }
+  .item h3 { font-family: var(--serif); font-weight: 600; font-size: 1.12rem; line-height: 1.4; transition: color 0.2s; }
+  .item p { margin-top: 0.35rem; }
+  .item .meta { color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }
+  .item .itemlinks { margin-top: 0.45rem; display: flex; gap: 1.25rem; font-weight: 500; font-size: 0.95rem; }
 
-        .nav-links a {
-            color: var(--text-secondary);
-        }
+  .stack { margin-top: 0.55rem; color: var(--muted); font-size: 0.92rem; }
 
-        .nav-links a:hover {
-            color: var(--text-primary);
-            text-decoration: none;
-        }
+  /* Projects grid */
+  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 2rem; }
+  .projects .item + .item { margin-top: 0; }
+  .projects .item { border-top: 2px solid var(--ink); padding-top: 0.9rem; }
 
-        section {
-            padding: 60px 0;
-            border-bottom: 1px solid var(--border);
-        }
+  /* Achievements list */
+  .facts { list-style: none; }
+  .facts li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.5rem; padding: 0.7rem 0; border-top: 1px solid var(--rule); }
+  .facts li:first-child { border-top: 0; padding-top: 0; }
+  .facts .k { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; }
 
-        h2 {
-            font-size: 1.5rem;
-            margin-bottom: 30px;
-            color: var(--text-primary);
-        }
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.9rem 1.5rem; }
+  .skills dt { font-weight: 600; }
+  .skills dd { color: var(--ink); }
 
-        h3 {
-            font-size: 1.15rem;
-            margin-bottom: 5px;
-            color: var(--text-primary);
-        }
 
-        .hero {
-            padding: 85px 0 65px;
-        }
+  .plain { padding-left: 1.1rem; }
+  .plain li { margin-top: 0.5rem; }
+  .plain li:first-child { margin-top: 0; }
+  .plain li::marker { color: var(--accent); }
+  .item ul { margin-top: 0.5rem; padding-left: 1.1rem; }
+  .item li { margin-top: 0.35rem; }
+  .item li::marker { color: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+  .tag { font-size: 0.82rem; padding: 0.15rem 0.55rem; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
 
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            letter-spacing: -0.03em;
-            line-height: 1.1;
-        }
+  footer { padding: 3rem 0 4rem; color: var(--muted); font-size: 0.95rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
-        .hero .tagline {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            max-width: 700px;
-            margin-bottom: 25px;
-        }
-
-        .hero-stats {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 30px;
-            font-size: 0.88rem;
-        }
-
-        .stat-badge {
-            display: inline-flex;
-            align-items: center;
-            background: var(--card-bg);
-            padding: 6px 12px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: 0.2s;
-        }
-
-        .btn-primary {
-            background: var(--text-primary);
-            color: var(--bg-color);
-        }
-
-        .btn-primary:hover {
-            background: #ffffff;
-            transform: translateY(-1px);
-            text-decoration: none;
-        }
-
-        .btn-outline {
-            border: 1px solid var(--border);
-            color: var(--text-primary);
-            background: transparent;
-        }
-
-        .btn-outline:hover {
-            border-color: var(--text-secondary);
-            background: var(--card-bg);
-            text-decoration: none;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 20px;
-            transition: transform 0.2s ease, border-color 0.2s;
-        }
-
-        .card:hover {
-            border-color: var(--text-secondary);
-        }
-
-        .highlight-box {
-            background: linear-gradient(
-                135deg,
-                rgba(59, 130, 246, 0.10) 0%,
-                rgba(10, 10, 10, 0) 100%
-            );
-            border: 1px solid rgba(59, 130, 246, 0.3);
-        }
-
-        .job-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .job-title {
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .job-company {
-            color: var(--accent);
-        }
-
-        .job-meta {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            text-align: right;
-        }
-
-        .card ul {
-            list-style: none;
-            padding: 0;
-            margin-top: 15px;
-        }
-
-        .card li {
-            position: relative;
-            padding-left: 20px;
-            margin-bottom: 9px;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        .card li::before {
-            content: "▹";
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-        }
-
-        .tags {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 15px;
-        }
-
-        .tag {
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 20px;
-            background: rgba(255,255,255,0.05);
-            color: var(--text-secondary);
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .tag.featured {
-            background: var(--accent-glow);
-            color: #60a5fa;
-            border-color: rgba(59, 130, 246, 0.3);
-        }
-
-        .achievements-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        footer {
-            padding: 40px 0;
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 600px) {
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .job-header {
-                flex-direction: column;
-            }
-
-            .job-meta {
-                text-align: left;
-                margin-top: 4px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-        }
-    </style>
+  @media (max-width: 860px) {
+    section { grid-template-columns: 1fr; }
+    section > h2 { position: static; margin-bottom: 1.5rem; }
+    .projects { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .page { padding: 0 1.25rem; }
+    .topbar nav { display: none; }
+    .hero { padding-top: 2.5rem; }
+    .entry { grid-template-columns: 1fr; }
+    .entry .when { padding-top: 0; margin-bottom: 0.2rem; }
+    .facts li, .skills { grid-template-columns: 1fr; gap: 0.2rem; }
+    .skills dd { margin-bottom: 0.8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
 </head>
-
 <body>
+<div class="page">
 
-<nav>
-    <div class="container nav-content">
-        <div class="nav-logo">Ravindra T.</div>
+  <header class="topbar">
+    <a class="mark" href="#">Ravindra Telidevara</a>
+    <nav aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#publications">Papers</a>
+      <a href="#patents">Patents</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+    </nav>
+  </header>
 
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#research">Research</a>
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#achievements">Achievements</a>
-        </div>
+  <div class="hero">
+    <h1>Ravindra Telidevara</h1>
+    <p class="sub">MS student at Carnegie Mellon's Language Technologies Institute (QPA 4.0/4), researching agents and post-training with Prof. Daphne Ippolito. Previously ML Engineer at PayPal and research intern at Microsoft Research India. Two patents, a first-author AAAI'26 workshop oral and a Qualcomm Megathon win.</p>
+    <div class="links">
+      <a href="mailto:rtelidev@andrew.cmu.edu">rtelidev@andrew.cmu.edu</a>
+      <a href="Ravindra_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://scholar.google.com/citations?user=xsbsYnkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://github.com/surya-ravindra06" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/ravindra-telidevara/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-</nav>
+  </div>
 
-<main class="container">
+  <main>
 
-    <!-- HERO -->
-    <section class="hero">
-        <h1>Ravindra Telidevara</h1>
-
-        <div class="tagline">
-            AI/ML engineer and researcher building multimodal models, computer vision systems,
-            LLMs, and production ML infrastructure.
+    <section id="areas" aria-labelledby="areas-h">
+      <h2 id="areas-h">What I work on</h2>
+      <div class="body">
+        <p class="filter-intro">Pick an area to highlight the work behind it across this page.</p>
+        <div class="chips" role="group" aria-label="Filter by area">
+          <button class="chip" aria-pressed="false" data-filter="agents">Agentic AI</button>
+          <button class="chip" aria-pressed="false" data-filter="rl">Reinforcement learning and post-training</button>
+          <button class="chip" aria-pressed="false" data-filter="ir">Information retrieval and QA</button>
+          <button class="chip" aria-pressed="false" data-filter="rag">RAG</button>
+          <button class="chip" aria-pressed="false" data-filter="ft">LLM fine-tuning</button>
+          <button class="chip" aria-pressed="false" data-filter="summ">Text summarization</button>
+          <button class="chip" aria-pressed="false" data-filter="mm">Multimodal models</button>
+          <button class="chip" aria-pressed="false" data-filter="cv">Computer vision</button>
+          <button class="chip" aria-pressed="false" data-filter="ts">Time series and forecasting</button>
+          <button class="chip" aria-pressed="false" data-filter="applied">Applied ML</button>
+          <button class="chip" aria-pressed="false" data-filter="systems">ML systems</button>
+          <button class="chip" aria-pressed="false" data-filter="clinical">Clinical NLP</button>
+          <button class="chip" aria-pressed="false" data-filter="privacy">Privacy and unlearning</button>
+          <button class="chip" aria-pressed="false" data-filter="fairness">Fairness</button>
         </div>
+        <p class="filter-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
 
-        <div class="hero-stats">
-            <div class="stat-badge">CMU Master's in NLP</div>
-            <div class="stat-badge">AAAI'26 Oral</div>
-            <div class="stat-badge">Patented AI System</div>
-            <div class="stat-badge">Top 0.03% Amazon ML Challenge</div>
-        </div>
+    <section id="experience" aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <div class="body">
 
-        <div class="btn-group">
-            <a href="mailto:suryaravindra01@gmail.com" class="btn btn-primary">
-                Contact Me
-            </a>
+        <article class="entry" data-tags="agents rl ir rag">
+          <div class="when">Aug 2026 – now</div>
+          <div>
+            <h3>Carnegie Mellon University</h3>
+            <p><span class="role">Research Assistant</span>, with Prof. Daphne Ippolito</p>
+            <p class="meta">Pittsburgh, PA</p>
+            <ul>
+              <li>Built an agent harness for deep research agents that injects adversarial sources into multi-turn tool-calling trajectories through the retriever's native schema, stress-testing agent reasoning under retrieval poisoning.</li>
+              <li>Developed a counterfactual evaluation framework that scores per-turn poison influence on reasoning traces and final answers, showing agents adopt poisoned claims in 92% of trajectories.</li>
+              <li>Designing turn-level process rewards from per-step poison-influence signals to augment GRPO, training agents to detect, verify and discount untrustworthy sources. Targeting ICML'27.</li>
+            </ul>
+          </div>
+        </article>
 
-            <a href="Ravindra_Resume.pdf"
-               class="btn btn-outline"
-               target="_blank">
-                Resume
-            </a>
+        <article class="entry" data-tags="applied systems agents">
+          <div class="when">Jul 2025 – Jul 2026</div>
+          <div>
+            <h3>PayPal</h3>
+            <p><span class="role">Machine Learning Engineer</span>, project lead on Detectibot (patent)</p>
+            <p class="meta">Bangalore, India</p>
+            <ul>
+              <li>Architected Detectibot, a fraud analytics platform that combines baseline profiling, LLM reasoning (Llama-3.1-8B) and coverage lift and Jensen-Shannon divergence scoring to rank 3,000+ variables down to the top 2–3% of predictive signals.</li>
+              <li>Built the production ML backend with asynchronous processing, REST APIs, PostgreSQL and Docker, parsing XGBoost root-to-leaf paths into interpretable, production-ready fraud rules with 98.8% holdout accuracy.</li>
+            </ul>
+          </div>
+        </article>
 
-            <a href="https://github.com/surya-ravindra06"
-               class="btn btn-outline"
-               target="_blank">
-                GitHub
-            </a>
+        <article class="entry" data-tags="clinical ft systems">
+          <div class="when">Jul 2025 – Feb 2026</div>
+          <div>
+            <h3>DataUnite</h3>
+            <p><span class="role">ML Research Engineer</span>, with Dr. Trinabh Gupta</p>
+            <p class="meta">Remote</p>
+            <ul>
+              <li>Built an NLP pipeline that normalizes and localizes key clinical terms in noisy clinical notes, running a fine-tuned Qwen2.5-7B on CPU and served through a queued FastAPI service with persisted, auditable results.</li>
+              <li>Designed a grammar-constrained (GBNF) decoding layer that guarantees schema-valid structured output, eliminating free-text parsing failures in clinical extraction. Published as a first-author poster at ISPOR'26.</li>
+            </ul>
+          </div>
+        </article>
 
-            <a href="https://www.linkedin.com/in/ravindra-telidevara/"
-               class="btn btn-outline"
-               target="_blank">
-                LinkedIn
-            </a>
+        <article class="entry" data-tags="cv ts systems">
+          <div class="when">Sep 2024 – Sep 2025</div>
+          <div>
+            <h3>Microsoft Research India</h3>
+            <p><span class="role">ML Research Intern</span>, with Dr. Srinivasan Iyengar and Dr. Ponnurangam Kumaraguru</p>
+            <p class="meta">Remote</p>
+            <ul>
+              <li>Developed SPIRIT, a vision-foundation-model framework that uses Google ViT-Large to embed sky images and fuses them with novel physics-inspired features for zero-shot solar irradiance forecasting.</li>
+              <li>Designed a temporal Transformer encoder over six sequential ViT representations, fusing future covariates and clear-sky residuals for cross-location forecasting 1–4 hours ahead, with up to 70% lower nMAP error and a drop in required history from 10 years to 1.</li>
+              <li>Integrated SPIRIT into an inference engine with REST APIs that automates sky-image ingestion, feature extraction and forecast generation. First-author paper at AAAI'26 (AI4ES workshop, oral).</li>
+            </ul>
+          </div>
+        </article>
 
-            <a href="https://scholar.google.com/citations?user=xsbsYnkAAAAJ&hl=en"
-               class="btn btn-outline"
-               target="_blank">
-                Google Scholar
-            </a>
-        </div>
+        <article class="entry" data-tags="privacy rl">
+          <div class="when">May 2025 – Jul 2025</div>
+          <div>
+            <h3>TCS Research and PreCog Research Group</h3>
+            <p><span class="role">ML Research Intern</span>, joint project with Dr. Ponnurangam Kumaraguru (IIIT Hyderabad)</p>
+            <p class="meta">Hyderabad, India</p>
+            <ul>
+              <li>Framed LLM unlearning as a constrained reinforcement learning problem, removing targeted information while retaining 87% of downstream utility.</li>
+              <li>Designed policy-driven anonymization methods that strengthen privacy guarantees without degrading downstream task performance.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry" data-tags="ft summ rag">
+          <div class="when">May 2024 – Aug 2024</div>
+          <div>
+            <h3>PayPal</h3>
+            <p><span class="role">Machine Learning Engineer Intern</span>, project lead (patent)</p>
+            <p class="meta">Bangalore, India</p>
+            <ul>
+              <li>Built an LLM pipeline that fine-tunes Llama 3-8B-Instruct on thousands of fraud investigation notes for summarization, using case document retrieval and semantic clustering to turn unstructured notes into structured fraud signals.</li>
+              <li>Designed an LLM evaluation framework with a novel information-coverage metric for domain-specific summaries, now a patent. Presented at PayPal's annual ML conference.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="publications" aria-labelledby="pub-h">
+      <h2 id="pub-h">Papers</h2>
+      <div class="body">
+        <article class="item" data-tags="cv ts">
+          <h3>SPIRIT: Short-term Prediction of solar IRradIance for zero-shot Transfer learning using Foundation Models</h3>
+          <p class="meta">AAAI'26, AI4ES workshop (oral). First author, with Microsoft Research India.</p>
+          <div class="itemlinks">
+            <a href="https://arxiv.org/pdf/2502.10307" target="_blank" rel="noopener">Paper</a>
+            <a href="https://github.com/surya-ravindra06/SPIRIT-Official" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+        <article class="item" data-tags="clinical ft">
+          <h3>MG-ADL Extraction from Noisy Clinical Notes using Small LMs</h3>
+          <p class="meta">ISPOR'26, poster. First author.</p>
+          <div class="itemlinks">
+            <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=U37HVOcAAAAJ&amp;sortby=pubdate&amp;citation_for_view=U37HVOcAAAAJ:jgBuDB5drN8C" target="_blank" rel="noopener">Google Scholar</a>
+          </div>
+        </article>
+        <article class="item" data-tags="agents rl ir">
+          <h3>Retrieval poisoning and process rewards for deep research agents</h3>
+          <p class="meta">In preparation for ICML'27. CMU, with Prof. Daphne Ippolito.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="patents" aria-labelledby="pat-h">
+      <h2 id="pat-h">Patents</h2>
+      <div class="body">
+        <article class="item" data-tags="applied agents">
+          <h3>Detectibot: automated fraud investigation with feature ranking, LLM reasoning and rule synthesis</h3>
+          <p class="meta">Patented. PayPal, 2025–26. Project lead.</p>
+        </article>
+        <article class="item" data-tags="summ ft">
+          <h3>Information-coverage metric for evaluating domain-specific LLM summaries</h3>
+          <p class="meta">Patented. PayPal, 2024. Project lead. Presented at PayPal's annual ML conference.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="edu-h">
+      <h2 id="edu-h">Education</h2>
+      <div class="body">
+        <article class="entry">
+          <div class="when">Aug 2026 – Dec 2027</div>
+          <div>
+            <h3>Carnegie Mellon University</h3>
+            <p>MS in Intelligent Information Systems (NLP), Language Technologies Institute, School of Computer Science. QPA 4.0/4.</p>
+            <p class="note">Advisor: Prof. Daphne Ippolito. Coursework: Information Retrieval and Question Answering, Advanced NLP, Machine Learning.</p>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="when">Aug 2021 – May 2025</div>
+          <div>
+            <h3>IIIT Hyderabad</h3>
+            <p>B.Tech in Electrical and Computer Engineering, minor in ML/NLP. GPA 3.75/4.</p>
+            <p class="note">Teaching assistant every eligible semester from third year onward.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="achievements" aria-labelledby="ach-h">
+      <h2 id="ach-h">Achievements</h2>
+      <div class="body">
+        <ul class="plain">
+          <li>QPA 4.0/4 in the MS in Intelligent Information Systems at Carnegie Mellon</li>
+          <li>Two patents at PayPal as project lead: Detectibot and an information-coverage metric for LLM summaries</li>
+          <li>First-author oral paper at the AAAI'26 AI4ES workshop</li>
+          <li>Qualcomm Megathon 2023 winner, 1st among 5,000+ participants</li>
+          <li>Amazon ML Challenge 2024, ranked 25th of 70,000 participants</li>
+          <li>Dean's Merit List at IIIT Hyderabad (top 5% of the batch) in 3 of 8 semesters</li>
+          <li>JEE Main, 99.9 percentile</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="proj-h">
+      <h2 id="proj-h">Projects</h2>
+      <div class="body projects">
+
+        <article class="item" data-tags="mm cv ft systems">
+          <h3>Multimodal video intelligence</h3>
+          <ul>
+            <li>Fine-tuned Qwen2.5-VL-7B with 8-bit LoRA on AVA-Kinetics for an Advanced Computer Vision course project.</li>
+            <li>Built timestamp-grounded video QA pairs for multi-label action recognition, temporal reasoning and action comparison.</li>
+            <li>Evaluated with F1, mAP and Video-MME, and studied frame sampling and fine-tuning strategies for accuracy-compute tradeoffs.</li>
+            <li>Served the model through an asynchronous inference stack for low-latency event detection.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Multimodal models</span>
+            <span class="tag">Computer vision</span>
+            <span class="tag">LLM fine-tuning</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">LoRA/QLoRA</span>
+            <span class="tag">Kafka</span>
+            <span class="tag">Redis</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes</span>
+          </div>
+        </article>
+
+        <article class="item" data-tags="ir rag">
+          <h3>Neural search and multi-hop QA</h3>
+          <ul>
+            <li>Built a multi-stage search pipeline with query rewriting and hybrid BM25 + FAISS retrieval for CMU's Information Retrieval and Question Answering course.</li>
+            <li>Trained a cross-encoder reranker with hard negative mining to improve relevance.</li>
+            <li>Extended it to multi-hop QA with query decomposition, iterative evidence retrieval and evidence-aware answer reranking.</li>
+            <li>Benchmarked on NDCG@10, MRR and Recall@K.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Information retrieval</span>
+            <span class="tag">Question answering</span>
+            <span class="tag">BM25</span>
+            <span class="tag">FAISS</span>
+            <span class="tag">Cross-encoders</span>
+            <span class="tag">Hard negative mining</span>
+          </div>
+        </article>
+
+        <article class="item" data-tags="rag ir ft">
+          <h3>Real-time medical QA</h3>
+          <ul>
+            <li>Built a medical question answering system using retrieval-augmented generation with semantic retrieval.</li>
+            <li>Ran a quantized Mistral-7B-Instruct for real-time responses.</li>
+            <li>Won 1st place among 5,000+ participants at Qualcomm Megathon 2023.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">RAG</span>
+            <span class="tag">Semantic retrieval</span>
+            <span class="tag">Mistral-7B</span>
+            <span class="tag">Quantization</span>
+          </div>
+        </article>
+
+        <article class="item" data-tags="cv">
+          <h3>Product attribute extraction from images</h3>
+          <ul>
+            <li>Built a hybrid vision and OCR pipeline that reads attributes such as weight and dimensions from product images.</li>
+            <li>Reached 93% accuracy on the held-out test set.</li>
+            <li>Ranked 25th of 70,000 participants in the Amazon ML Challenge 2024.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Computer vision</span>
+            <span class="tag">OCR</span>
+            <span class="tag">Python</span>
+          </div>
+        </article>
+
+        <article class="item" data-tags="ir systems">
+          <h3>Wikipedia search engine</h3>
+          <ul>
+            <li>Built a search engine over a 64GB Wikipedia corpus using inverted indexing and TF-IDF ranking.</li>
+            <li>Reached a MAP of 0.91 with query latency under 1.4 seconds.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Information retrieval</span>
+            <span class="tag">Inverted indexing</span>
+            <span class="tag">TF-IDF</span>
+            <span class="tag">Python</span>
+          </div>
+        </article>
+
+        <article class="item" data-tags="fairness">
+          <h3>Debiasing knowledge graph embeddings</h3>
+          <ul>
+            <li>Designed a multi-objective framework that suppresses gender associations in profession prediction.</li>
+            <li>Cut measured bias by 56% on FB15k-237 with no meaningful drop in link prediction (MRR, Hits@10).</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Fairness</span>
+            <span class="tag">Knowledge graphs</span>
+            <span class="tag">TransE</span>
+            <span class="tag">PyTorch</span>
+          </div>
+        </article>
+
+      </div>
     </section>
 
 
-    <!-- ABOUT -->
-    <section id="about">
-        <h2>About</h2>
 
-        <p style="color: var(--text-secondary); margin-bottom: 20px;">
-            I am a Master's student in <strong>Natural Language Processing at Carnegie Mellon University</strong>,
-            working at the intersection of machine learning research and production AI systems.
-        </p>
 
-        <p style="color: var(--text-secondary);">
-            My work spans <strong>multimodal learning, computer vision, LLMs, transfer learning,
-            and ML systems</strong>. I have worked across research and engineering teams at
-            <strong>PayPal</strong> and <strong>Microsoft Research</strong>, building systems
-            that move from model development and evaluation to scalable inference and deployment.
-        </p>
+    <section id="skills" aria-labelledby="sk-h">
+      <h2 id="sk-h">Skills</h2>
+      <div class="body">
+        <dl class="skills">
+          <dt>Languages</dt><dd>Python, C++, Java, SQL</dd>
+          <dt>LLMs and agents</dt><dd>Fine-tuning (LoRA, QLoRA), GRPO and process rewards, agent harnesses, RAG, constrained decoding (GBNF), LLM evaluation, in-context learning</dd>
+          <dt>Retrieval</dt><dd>BM25, FAISS, dense retrieval, cross-encoder reranking, hard negative mining, multi-hop QA</dd>
+          <dt>Vision</dt><dd>Vision Transformers, vision-language models (Qwen2.5-VL), OCR, video understanding</dd>
+          <dt>Modeling</dt><dd>Time series forecasting, transfer learning, XGBoost, feature engineering, model evaluation</dd>
+          <dt>Frameworks</dt><dd>PyTorch, Hugging Face, scikit-learn, OpenCV</dd>
+          <dt>Systems</dt><dd>FastAPI, REST APIs, PostgreSQL, Redis, Kafka, Docker, Kubernetes, Git, Linux</dd>
+        </dl>
+      </div>
     </section>
 
+  </main>
 
-    <!-- RESEARCH -->
-    <section id="research">
-        <h2>Research Highlights</h2>
+  <footer>
+    <span>Ravindra Telidevara, Pittsburgh, PA</span>
+    <a href="mailto:rtelidev@andrew.cmu.edu">rtelidev@andrew.cmu.edu</a>
+  </footer>
 
-        <div class="card highlight-box">
-            <div class="job-header">
-                <div>
-                    <div class="job-title">
-                        SPIRIT: Short-term Prediction of solar IRradIance
-                    </div>
-                    <div class="job-company">
-                        AAAI 2026 Oral
-                    </div>
-                </div>
-
-                <div class="job-meta">
-                    Shared First Author
-                </div>
-            </div>
-
-            <p style="color: var(--text-secondary); margin-bottom: 10px; font-size: 0.95rem;">
-                A vision-foundation-model framework developed with
-                <strong>Microsoft Research India</strong> and PreCog Lab for
-                zero-shot solar irradiance forecasting across unseen locations.
-            </p>
-
-            <ul>
-                <li>
-                    Uses a pretrained <strong>Vision Transformer (ViT)</strong>
-                    to extract visual representations from sky-camera imagery.
-                </li>
-
-                <li>
-                    Combines sequential visual representations with
-                    <strong>physics-inspired features and temporal Transformer modeling</strong>.
-                </li>
-
-                <li>
-                    Achieved up to <strong>70% lower nMAP error</strong>
-                    under cross-location transfer.
-                </li>
-
-                <li>
-                    Reduced historical data requirements from
-                    <strong>10 years to 1 year</strong>.
-                </li>
-
-                <li>
-                    <a href="https://arxiv.org/pdf/2502.10307"
-                       target="_blank">
-                        Read the paper →
-                    </a>
-                </li>
-
-                <li>
-                    <a href="https://github.com/surya-ravindra06/SPIRIT-Official"
-                       target="_blank">
-                        View code on GitHub →
-                    </a>
-                </li>
-            </ul>
-
-            <div class="tags">
-                <span class="tag featured">Computer Vision</span>
-                <span class="tag featured">Vision Transformers</span>
-                <span class="tag featured">Transfer Learning</span>
-                <span class="tag featured">Temporal Modeling</span>
-                <span class="tag">Physics-ML</span>
-            </div>
-        </div>
-
-
-        <div class="card">
-            <div class="job-header">
-                <div>
-                    <div class="job-title">
-                        Fraud-Specialized LLM Evaluation Metric
-                    </div>
-
-                    <div class="job-company">
-                        PayPal
-                    </div>
-                </div>
-
-                <div class="job-meta">
-                    Patent Filed
-                </div>
-            </div>
-
-            <p style="color: var(--text-secondary); margin-bottom: 10px; font-size: 0.95rem;">
-                Developed a domain-specific evaluation methodology for measuring
-                information coverage in noisy fraud-investigation summarization.
-            </p>
-
-            <ul>
-                <li>
-                    Designed an embedding-based metric capturing both
-                    <strong>precision and information coverage</strong>.
-                </li>
-
-                <li>
-                    Presented the work at PayPal's annual
-                    <strong>ML conference</strong>.
-                </li>
-            </ul>
-        </div>
-    </section>
-
-
-    <!-- EXPERIENCE -->
-    <section id="experience">
-        <h2>Experience</h2>
-
-        <div class="card">
-            <div class="job-header">
-                <div>
-                    <div class="job-title">
-                        Machine Learning Engineer
-                    </div>
-                    <div class="job-company">
-                        PayPal Research
-                    </div>
-                </div>
-
-                <div class="job-meta">
-                    July 2025 - July 2026
-                </div>
-            </div>
-
-            <ul>
-                <li>
-                    Architected <strong>Detectibot</strong>, a patented AI platform
-                    automating fraud investigations through scalable data preprocessing,
-                    feature engineering, LLM reasoning, and rule synthesis across
-                    <strong>3,000+ variables</strong>.
-                </li>
-
-                <li>
-                    Built a <strong>production ML backend</strong> with asynchronous
-                    processing, REST APIs, PostgreSQL, and Docker, integrating explainable
-                    XGBoost inference to generate production-ready fraud rules with
-                    <strong>99.8% holdout accuracy</strong>.
-                </li>
-            </ul>
-
-            <div class="tags">
-                <span class="tag">Production ML</span>
-                <span class="tag">LLMs</span>
-                <span class="tag">XGBoost</span>
-                <span class="tag">REST APIs</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">Docker</span>
-            </div>
-        </div>
-
-
-        <div class="card">
-            <div class="job-header">
-                <div>
-                    <div class="job-title">
-                        AI/ML Research Engineer Intern
-                    </div>
-
-                    <div class="job-company">
-                        Microsoft Research India
-                    </div>
-                </div>
-
-                <div class="job-meta">
-                    Sept 2024 - Sept 2025
-                </div>
-            </div>
-
-            <ul>
-                <li>
-                    Developed <strong>SPIRIT</strong> using pretrained
-                    <strong>Google ViT-Large</strong> to extract sky-image embeddings,
-                    fused with solar geometry and physics-based features for
-                    zero-shot irradiance prediction.
-                </li>
-
-                <li>
-                    Designed a <strong>temporal Transformer encoder</strong> over six
-                    sequential ViT representations for cross-location forecasting,
-                    achieving up to <strong>70% lower nMAP error</strong>.
-                </li>
-
-                <li>
-                    Integrated SPIRIT into a <strong>Python inference pipeline with
-                    REST APIs</strong>, automating sky-image ingestion, visual feature
-                    extraction, and forecast generation.
-                </li>
-            </ul>
-
-            <div class="tags">
-                <span class="tag">Computer Vision</span>
-                <span class="tag">Vision Transformers</span>
-                <span class="tag">Transfer Learning</span>
-                <span class="tag">REST APIs</span>
-                <span class="tag">Python</span>
-            </div>
-        </div>
-
-
-        <div class="card">
-            <div class="job-header">
-                <div>
-                    <div class="job-title">
-                        Research Intern
-                    </div>
-
-                    <div class="job-company">
-                        DataUnite
-                    </div>
-                </div>
-
-                <div class="job-meta">
-                    July 2025 - Present
-                </div>
-            </div>
-
-            <ul>
-                <li>
-                    Developed a compact <strong>clinical NLP pipeline</strong>
-                    for extracting patient-status indicators from implicit
-                    clinical notes under compute and privacy constraints.
-                </li>
-
-                <li>
-                    Built structured information-extraction workflows with
-                    small language models for scalable clinical data processing.
-                </li>
-            </ul>
-
-            <div class="tags">
-                <span class="tag">Clinical NLP</span>
-                <span class="tag">Information Extraction</span>
-                <span class="tag">Small Language Models</span>
-            </div>
-        </div>
-
-
-        <div class="card">
-            <div class="job-header">
-                <div>
-                    <div class="job-title">
-                        Research Intern
-                    </div>
-
-                    <div class="job-company">
-                        TCS Research
-                    </div>
-                </div>
-
-                <div class="job-meta">
-                    May 2025 - July 2025
-                </div>
-            </div>
-
-            <ul>
-                <li>
-                    Reframed machine unlearning as a
-                    <strong>constrained reinforcement learning</strong>
-                    problem, retaining <strong>87% downstream utility</strong>
-                    while removing sensitive information.
-                </li>
-
-                <li>
-                    Designed policy-driven anonymization methods to strengthen
-                    privacy guarantees without degrading model performance.
-                </li>
-            </ul>
-
-            <div class="tags">
-                <span class="tag">Reinforcement Learning</span>
-                <span class="tag">Machine Unlearning</span>
-                <span class="tag">Privacy</span>
-            </div>
-        </div>
-
-
-        <div class="card">
-            <div class="job-header">
-                <div>
-                    <div class="job-title">
-                        Machine Learning Engineer Intern
-                    </div>
-
-                    <div class="job-company">
-                        PayPal Research
-                    </div>
-                </div>
-
-                <div class="job-meta">
-                    May 2024 - Aug 2024
-                </div>
-            </div>
-
-            <ul>
-                <li>
-                    Built an <strong>LLM-powered NLP pipeline</strong> by fine-tuning
-                    <strong>Llama 3.1-8B-Instruct</strong> on thousands of fraud
-                    investigation notes for summarization, then applying semantic
-                    clustering to transform unstructured text into structured
-                    fraud signals.
-                </li>
-
-                <li>
-                    Designed a <strong>patented LLM evaluation framework</strong>
-                    with a novel information-coverage metric, benchmarking
-                    domain-specific summaries through systematic model evaluation
-                    and error analysis.
-                </li>
-            </ul>
-
-            <div class="tags">
-                <span class="tag">Llama 3.1</span>
-                <span class="tag">LLM Fine-Tuning</span>
-                <span class="tag">NLP</span>
-                <span class="tag">Semantic Clustering</span>
-                <span class="tag">Model Evaluation</span>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- PROJECTS -->
-    <section id="projects">
-        <h2>Technical Projects</h2>
-
-        <div class="achievements-grid">
-
-            <div class="card">
-                <h3>Multimodal Video Intelligence Platform</h3>
-
-                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 15px;">
-                    End-to-end video understanding and event extraction system
-                    built around a fine-tuned vision-language model.
-                </p>
-
-                <ul>
-                    <li>
-                        Fine-tuned <strong>Qwen2.5-VL</strong> with LoRA/QLoRA
-                        on multimodal video data for temporal event understanding
-                        and structured event extraction.
-                    </li>
-
-                    <li>
-                        Built an asynchronous inference architecture using
-                        <strong>Kafka, Redis, PostgreSQL, FastAPI, Docker,
-                        and Kubernetes</strong>.
-                    </li>
-
-                    <li>
-                        Evaluated video understanding using
-                        <strong>F1, mAP, temporal IoU, and Video-MME</strong>
-                        alongside inference latency and throughput benchmarks.
-                    </li>
-                </ul>
-
-                <div class="tags">
-                    <span class="tag featured">Multimodal AI</span>
-                    <span class="tag featured">Computer Vision</span>
-                    <span class="tag">Qwen2.5-VL</span>
-                    <span class="tag">LoRA</span>
-                    <span class="tag">Kafka</span>
-                    <span class="tag">Kubernetes</span>
-                </div>
-            </div>
-
-
-            <div class="card">
-                <h3>Fairness-Aware Knowledge Graph Embeddings</h3>
-
-                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 15px;">
-                    Multi-objective learning framework for reducing
-                    demographic bias in knowledge graph representations.
-                </p>
-
-                <ul>
-                    <li>
-                        Designed a multi-objective framework to suppress
-                        gender bias in profession prediction.
-                    </li>
-
-                    <li>
-                        Reduced measured bias by <strong>56%</strong> on
-                        FB15k-237 while preserving link-prediction performance.
-                    </li>
-
-                    <li>
-                        Evaluated representations using
-                        <strong>MRR and Hits@10</strong>.
-                    </li>
-                </ul>
-
-                <div class="tags">
-                    <span class="tag">Knowledge Graphs</span>
-                    <span class="tag">Fairness</span>
-                    <span class="tag">Representation Learning</span>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- ACHIEVEMENTS -->
-    <section id="achievements">
-        <h2>Achievements</h2>
-
-        <div class="card">
-            <ul>
-                <li>
-                    <strong>AAAI 2026:</strong>
-                    Shared first author of an <strong>Oral</strong> paper on
-                    multimodal zero-shot solar forecasting.
-                </li>
-
-                <li>
-                    <strong>Amazon ML Challenge 2024:</strong>
-                    Ranked in the <strong>top 0.03%</strong>,
-                    placing Top 25 among 18,000+ teams.
-                </li>
-
-                <li>
-                    <strong>Megathon 2023:</strong>
-                    Secured <strong>1st place</strong> among 5,000+ participants
-                    for a real-time medical QA system powered by RAG.
-                </li>
-
-                <li>
-                    <strong>PayPal:</strong>
-                    Inventor on a <strong>patented LLM evaluation methodology</strong>
-                    for domain-specific summarization.
-                </li>
-
-                <li>
-                    <strong>Dean's Merit List:</strong>
-                    Academic distinction for ranking in the top 5% of the
-                    undergraduate batch across three semesters.
-                </li>
-
-                <li>
-                    <strong>JEE Main:</strong>
-                    99.9 percentile.
-                </li>
-            </ul>
-        </div>
-    </section>
-
-
-    <footer>
-        <p>
-            &copy; <span id="year"></span> Ravindra Telidevara.
-            Building reliable and useful AI systems.
-        </p>
-    </footer>
-
-</main>
-
+</div>
 
 <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+  (function () {
+    const chips = document.querySelectorAll(".chip");
+    const items = document.querySelectorAll("[data-tags]");
+    const status = document.querySelector(".filter-status");
 
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener("click", function (e) {
-            e.preventDefault();
+    function clearFilter() {
+      document.body.classList.remove("filtering");
+      items.forEach(el => el.classList.remove("dim"));
+      chips.forEach(c => c.setAttribute("aria-pressed", "false"));
+      status.textContent = "";
+    }
 
-            const targetId = this.getAttribute("href");
-            const targetElement = document.querySelector(targetId);
-            const navHeight = document.querySelector("nav").offsetHeight;
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        const active = chip.getAttribute("aria-pressed") === "true";
+        clearFilter();
+        if (active) return;
 
-            window.scrollTo({
-                top: targetElement.offsetTop - navHeight - 20,
-                behavior: "smooth"
-            });
+        const key = chip.dataset.filter;
+        chip.setAttribute("aria-pressed", "true");
+        document.body.classList.add("filtering");
+
+        let count = 0;
+        items.forEach(el => {
+          const match = el.dataset.tags.split(" ").includes(key);
+          el.classList.toggle("dim", !match);
+          if (match) count++;
         });
-    });
-</script>
 
+        status.textContent = "";
+        status.append(count + " highlighted for " + chip.textContent + ". ");
+        const reset = document.createElement("button");
+        reset.type = "button";
+        reset.textContent = "Show everything";
+        reset.addEventListener("click", clearFilter);
+        status.append(reset);
+      });
+    });
+  })();
+</script>
 </body>
 </html>
