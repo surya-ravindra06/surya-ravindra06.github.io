@@ -138,6 +138,16 @@
   .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
   .tag { font-size: 0.82rem; padding: 0.15rem 0.55rem; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
 
+  .filter-status button + button { margin-left: 0.25rem; }
+  body.filtering [data-tags].current { outline: 2px solid var(--accent); outline-offset: 0.75rem; border-radius: 4px; }
+
+  body.filtering .filter-status {
+    position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%);
+    z-index: 10; margin: 0; padding: 0.6rem 1rem; max-width: calc(100vw - 2rem);
+    background: var(--ink); color: #fff; border-radius: 8px; box-shadow: 0 6px 24px rgba(21, 32, 43, 0.25);
+  }
+  body.filtering .filter-status button { color: #fff; }
+
   footer { padding: 3rem 0 4rem; color: var(--muted); font-size: 0.95rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
   @media (max-width: 860px) {
@@ -510,40 +520,69 @@
 <script>
   (function () {
     const chips = document.querySelectorAll(".chip");
-    const items = document.querySelectorAll("[data-tags]");
+    const items = Array.from(document.querySelectorAll("[data-tags]"));
     const status = document.querySelector(".filter-status");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let matches = [];
+    let current = 0;
+
+    function makeButton(label, onClick) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", onClick);
+      return b;
+    }
+
+    function goTo(i) {
+      if (!matches.length) return;
+      current = (i + matches.length) % matches.length;
+      items.forEach(el => el.classList.remove("current"));
+      const el = matches[current];
+      el.classList.add("current");
+      el.setAttribute("tabindex", "-1");
+      el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+      el.focus({ preventScroll: true });
+      renderStatus();
+    }
+
+    function renderStatus() {
+      const active = document.querySelector('.chip[aria-pressed="true"]');
+      status.textContent = "";
+      if (!active) return;
+      const where = matches[current].closest("section").querySelector("h2").textContent;
+      status.append(active.textContent + ": " + (current + 1) + " of " + matches.length + " (" + where + "). ");
+      if (matches.length > 1) {
+        status.append(makeButton("Previous", () => goTo(current - 1)), " ");
+        status.append(makeButton("Next", () => goTo(current + 1)), " ");
+      }
+      status.append(makeButton("Back to areas", () => {
+        document.getElementById("areas").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        active.focus({ preventScroll: true });
+      }), " ");
+      status.append(makeButton("Clear", clearFilter));
+    }
 
     function clearFilter() {
       document.body.classList.remove("filtering");
-      items.forEach(el => el.classList.remove("dim"));
+      items.forEach(el => el.classList.remove("dim", "current"));
       chips.forEach(c => c.setAttribute("aria-pressed", "false"));
+      matches = [];
       status.textContent = "";
     }
 
     chips.forEach(chip => {
       chip.addEventListener("click", () => {
-        const active = chip.getAttribute("aria-pressed") === "true";
+        const wasActive = chip.getAttribute("aria-pressed") === "true";
         clearFilter();
-        if (active) return;
+        if (wasActive) return;
 
         const key = chip.dataset.filter;
         chip.setAttribute("aria-pressed", "true");
         document.body.classList.add("filtering");
-
-        let count = 0;
-        items.forEach(el => {
-          const match = el.dataset.tags.split(" ").includes(key);
-          el.classList.toggle("dim", !match);
-          if (match) count++;
-        });
-
-        status.textContent = "";
-        status.append(count + " highlighted for " + chip.textContent + ". ");
-        const reset = document.createElement("button");
-        reset.type = "button";
-        reset.textContent = "Show everything";
-        reset.addEventListener("click", clearFilter);
-        status.append(reset);
+        matches = items.filter(el => el.dataset.tags.split(" ").includes(key));
+        items.forEach(el => el.classList.toggle("dim", !matches.includes(el)));
+        goTo(0);
       });
     });
   })();
