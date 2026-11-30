@@ -412,21 +412,28 @@
           </div>
         </article>
 
-        <article class="item" data-tags="ir rag">
-          <h3>Neural search and multi-hop QA</h3>
+        <article class="item" data-tags="ir applied systems">
+          <h3>Multi-domain recommendation system</h3>
           <ul>
-            <li>Built a multi-stage search pipeline with query rewriting and hybrid BM25 + FAISS retrieval for CMU's Information Retrieval and Question Answering course.</li>
-            <li>Trained a cross-encoder reranker with hard negative mining to improve relevance.</li>
-            <li>Extended it to multi-hop QA with query decomposition, iterative evidence retrieval and evidence-aware answer reranking.</li>
-            <li>Benchmarked on NDCG@10, MRR and Recall@K.</li>
+            <li>Built recommendation systems models across different domains (Amazon Reviews, MIND) for CMU's Information Retrieval and Question Answering course.</li>
+            <li>Trained a two-tower embedding model with MiniLM for candidate retrieval over a FAISS index.</li>
+            <li>Added an MMoE-based model for CTR prediction, ranking and personalization.</li>
+            <li>Designed production-ready serving for online recommendation inference with FastAPI, Redis and Docker.</li>
+            <li>Evaluated ranking performance and search quality with NDCG@10, Recall@K, AUC and LLM-as-a-judge (Gemini).</li>
           </ul>
           <div class="tags">
-            <span class="tag">Information retrieval</span>
-            <span class="tag">Question answering</span>
-            <span class="tag">BM25</span>
+            <span class="tag">Recommendation systems</span>
+            <span class="tag">Retrieval</span>
+            <span class="tag">Ranking</span>
+            <span class="tag">Personalization</span>
+            <span class="tag">Two-tower embeddings</span>
+            <span class="tag">MiniLM</span>
             <span class="tag">FAISS</span>
-            <span class="tag">Cross-encoders</span>
-            <span class="tag">Hard negative mining</span>
+            <span class="tag">MMoE</span>
+            <span class="tag">LLM-as-a-judge</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Redis</span>
+            <span class="tag">Docker</span>
           </div>
         </article>
 
