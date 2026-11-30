@@ -82,13 +82,7 @@
     transition: background-color 0.15s, border-color 0.15s, color 0.15s;
   }
   .chip:hover { border-color: var(--accent); }
-  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .filter-status { margin-top: 1rem; min-height: 1.6em; font-size: 0.95rem; color: var(--muted); }
-  .filter-status button { font: inherit; color: var(--accent); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
-  [data-tags] { transition: opacity 0.2s; }
-  body.filtering [data-tags].dim { opacity: 0.25; }
-  body.filtering [data-tags]:not(.dim) h3 { color: var(--accent); }
 
   /* Entries */
   .entry { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 1.5rem; }
@@ -138,15 +132,17 @@
   .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
   .tag { font-size: 0.82rem; padding: 0.15rem 0.55rem; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
 
-  .filter-status button + button { margin-left: 0.25rem; }
-  body.filtering [data-tags].current { outline: 2px solid var(--accent); outline-offset: 0.75rem; border-radius: 4px; }
 
-  body.filtering .filter-status {
-    position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%);
-    z-index: 10; margin: 0; padding: 0.6rem 1rem; max-width: calc(100vw - 2rem);
-    background: var(--ink); color: #fff; border-radius: 8px; box-shadow: 0 6px 24px rgba(21, 32, 43, 0.25);
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [data-tags] { position: relative; border-radius: 10px; transition: transform 0.45s ease, box-shadow 0.45s ease, background-color 0.45s ease; }
+  [data-tags].spotlight {
+    z-index: 5; transform: scale(1.035); background: #fff;
+    box-shadow: 0 0 0 16px #fff, 0 0 0 18px var(--accent), 0 22px 44px 16px rgba(21, 32, 43, 0.16);
   }
-  body.filtering .filter-status button { color: #fff; }
+  [data-tags].spotlight h3 { color: var(--accent); }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-reduced-motion: reduce) { [data-tags].spotlight { transform: none; } }
 
   footer { padding: 3rem 0 4rem; color: var(--muted); font-size: 0.95rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
@@ -202,24 +198,24 @@
     <section id="areas" aria-labelledby="areas-h">
       <h2 id="areas-h">What I work on</h2>
       <div class="body">
-        <p class="filter-intro">Pick an area to highlight the work behind it across this page.</p>
+        <p class="filter-intro">Pick an area to jump to the work behind it. Click again to see the next match.</p>
         <div class="chips" role="group" aria-label="Filter by area">
-          <button class="chip" aria-pressed="false" data-filter="agents">Agentic AI</button>
-          <button class="chip" aria-pressed="false" data-filter="rl">Reinforcement learning and post-training</button>
-          <button class="chip" aria-pressed="false" data-filter="ir">Information retrieval and QA</button>
-          <button class="chip" aria-pressed="false" data-filter="rag">RAG</button>
-          <button class="chip" aria-pressed="false" data-filter="ft">LLM fine-tuning</button>
-          <button class="chip" aria-pressed="false" data-filter="summ">Text summarization</button>
-          <button class="chip" aria-pressed="false" data-filter="mm">Multimodal models</button>
-          <button class="chip" aria-pressed="false" data-filter="cv">Computer vision</button>
-          <button class="chip" aria-pressed="false" data-filter="ts">Time series and forecasting</button>
-          <button class="chip" aria-pressed="false" data-filter="applied">Applied ML</button>
-          <button class="chip" aria-pressed="false" data-filter="systems">ML systems</button>
-          <button class="chip" aria-pressed="false" data-filter="clinical">Clinical NLP</button>
-          <button class="chip" aria-pressed="false" data-filter="privacy">Privacy and unlearning</button>
-          <button class="chip" aria-pressed="false" data-filter="fairness">Fairness</button>
+          <button class="chip" type="button" data-filter="agents" data-primary="exp-cmu">Agentic AI</button>
+          <button class="chip" type="button" data-filter="rl" data-primary="exp-cmu">Reinforcement learning and post-training</button>
+          <button class="chip" type="button" data-filter="recsys" data-primary="proj-recsys">Recommendation systems</button>
+          <button class="chip" type="button" data-filter="rag" data-primary="proj-medqa">RAG</button>
+          <button class="chip" type="button" data-filter="ft" data-primary="exp-paypal-intern">LLM fine-tuning</button>
+          <button class="chip" type="button" data-filter="summ" data-primary="exp-paypal-intern">Text summarization</button>
+          <button class="chip" type="button" data-filter="mm" data-primary="proj-video">Multimodal models</button>
+          <button class="chip" type="button" data-filter="cv" data-primary="exp-msr">Computer vision</button>
+          <button class="chip" type="button" data-filter="ts" data-primary="exp-msr">Time series and forecasting</button>
+          <button class="chip" type="button" data-filter="applied" data-primary="exp-paypal-ft">Applied ML</button>
+          <button class="chip" type="button" data-filter="systems" data-primary="exp-paypal-ft">ML systems</button>
+          <button class="chip" type="button" data-filter="clinical" data-primary="exp-dataunite">Clinical NLP</button>
+          <button class="chip" type="button" data-filter="privacy" data-primary="exp-tcs">Privacy and unlearning</button>
+          <button class="chip" type="button" data-filter="fairness" data-primary="proj-kge">Fairness</button>
         </div>
-        <p class="filter-status" role="status" aria-live="polite"></p>
+        <p class="sr-only" role="status" aria-live="polite" id="jump-status"></p>
       </div>
     </section>
 
@@ -227,7 +223,7 @@
       <h2 id="exp-h">Experience</h2>
       <div class="body">
 
-        <article class="entry" data-tags="agents rl ir rag">
+        <article id="exp-cmu" class="entry" data-tags="agents rl ir rag">
           <div class="when">Aug 2026 – now</div>
           <div>
             <h3>Carnegie Mellon University</h3>
@@ -241,7 +237,7 @@
           </div>
         </article>
 
-        <article class="entry" data-tags="applied systems agents">
+        <article id="exp-paypal-ft" class="entry" data-tags="applied systems agents">
           <div class="when">Jul 2025 – Jul 2026</div>
           <div>
             <h3>PayPal</h3>
@@ -254,7 +250,7 @@
           </div>
         </article>
 
-        <article class="entry" data-tags="clinical ft systems">
+        <article id="exp-dataunite" class="entry" data-tags="clinical ft systems">
           <div class="when">Jul 2025 – Feb 2026</div>
           <div>
             <h3>DataUnite</h3>
@@ -267,7 +263,7 @@
           </div>
         </article>
 
-        <article class="entry" data-tags="cv ts systems">
+        <article id="exp-msr" class="entry" data-tags="cv ts systems">
           <div class="when">Sep 2024 – Sep 2025</div>
           <div>
             <h3>Microsoft Research India</h3>
@@ -281,7 +277,7 @@
           </div>
         </article>
 
-        <article class="entry" data-tags="privacy rl">
+        <article id="exp-tcs" class="entry" data-tags="privacy rl">
           <div class="when">May 2025 – Jul 2025</div>
           <div>
             <h3>TCS Research and PreCog Research Group</h3>
@@ -294,7 +290,7 @@
           </div>
         </article>
 
-        <article class="entry" data-tags="ft summ rag">
+        <article id="exp-paypal-intern" class="entry" data-tags="ft summ rag">
           <div class="when">May 2024 – Aug 2024</div>
           <div>
             <h3>PayPal</h3>
@@ -390,7 +386,7 @@
       <h2 id="proj-h">Projects</h2>
       <div class="body projects">
 
-        <article class="item" data-tags="mm cv ft systems">
+        <article id="proj-video" class="item" data-tags="mm cv ft systems">
           <h3>Multimodal video intelligence</h3>
           <ul>
             <li>Fine-tuned Qwen2.5-VL-7B with 8-bit LoRA on AVA-Kinetics for an Advanced Computer Vision course project.</li>
@@ -412,7 +408,7 @@
           </div>
         </article>
 
-        <article class="item" data-tags="ir applied systems">
+        <article id="proj-recsys" class="item" data-tags="recsys ir applied systems">
           <h3>Multi-domain recommendation system</h3>
           <ul>
             <li>Built recommendation systems models across different domains (Amazon Reviews, MIND) for CMU's Information Retrieval and Question Answering course.</li>
@@ -437,7 +433,7 @@
           </div>
         </article>
 
-        <article class="item" data-tags="rag ir ft">
+        <article id="proj-medqa" class="item" data-tags="rag ir ft">
           <h3>Real-time medical QA</h3>
           <ul>
             <li>Built a medical question answering system using retrieval-augmented generation with semantic retrieval.</li>
@@ -480,7 +476,7 @@
           </div>
         </article>
 
-        <article class="item" data-tags="fairness">
+        <article id="proj-kge" class="item" data-tags="fairness">
           <h3>Debiasing knowledge graph embeddings</h3>
           <ul>
             <li>Designed a multi-objective framework that suppresses gender associations in profession prediction.</li>
@@ -528,68 +524,48 @@
   (function () {
     const chips = document.querySelectorAll(".chip");
     const items = Array.from(document.querySelectorAll("[data-tags]"));
-    const status = document.querySelector(".filter-status");
+    const status = document.getElementById("jump-status");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let matches = [];
-    let current = 0;
+    const position = {};
+    let timers = [];
 
-    function makeButton(label, onClick) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = label;
-      b.addEventListener("click", onClick);
-      return b;
+    function matchesFor(chip) {
+      const key = chip.dataset.filter;
+      const primary = document.getElementById(chip.dataset.primary);
+      const rest = items.filter(el => el !== primary && el.dataset.tags.split(" ").includes(key));
+      return primary ? [primary].concat(rest) : rest;
     }
 
-    function goTo(i) {
-      if (!matches.length) return;
-      current = (i + matches.length) % matches.length;
-      items.forEach(el => el.classList.remove("current"));
-      const el = matches[current];
-      el.classList.add("current");
-      el.setAttribute("tabindex", "-1");
+    function spotlight(el, chip) {
+      timers.forEach(clearTimeout);
+      timers = [];
+      items.forEach(i => i.classList.remove("spotlight"));
+      chips.forEach(c => c.classList.remove("active"));
+
+      chip.classList.add("active");
       el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+      el.setAttribute("tabindex", "-1");
       el.focus({ preventScroll: true });
-      renderStatus();
-    }
 
-    function renderStatus() {
-      const active = document.querySelector('.chip[aria-pressed="true"]');
-      status.textContent = "";
-      if (!active) return;
-      const where = matches[current].closest("section").querySelector("h2").textContent;
-      status.append(active.textContent + ": " + (current + 1) + " of " + matches.length + " (" + where + "). ");
-      if (matches.length > 1) {
-        status.append(makeButton("Previous", () => goTo(current - 1)), " ");
-        status.append(makeButton("Next", () => goTo(current + 1)), " ");
-      }
-      status.append(makeButton("Back to areas", () => {
-        document.getElementById("areas").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-        active.focus({ preventScroll: true });
-      }), " ");
-      status.append(makeButton("Clear", clearFilter));
-    }
-
-    function clearFilter() {
-      document.body.classList.remove("filtering");
-      items.forEach(el => el.classList.remove("dim", "current"));
-      chips.forEach(c => c.setAttribute("aria-pressed", "false"));
-      matches = [];
-      status.textContent = "";
+      timers.push(setTimeout(() => el.classList.add("spotlight"), reduced ? 0 : 450));
+      timers.push(setTimeout(() => {
+        el.classList.remove("spotlight");
+        chip.classList.remove("active");
+      }, reduced ? 2000 : 2450));
     }
 
     chips.forEach(chip => {
       chip.addEventListener("click", () => {
-        const wasActive = chip.getAttribute("aria-pressed") === "true";
-        clearFilter();
-        if (wasActive) return;
-
+        const list = matchesFor(chip);
+        if (!list.length) return;
         const key = chip.dataset.filter;
-        chip.setAttribute("aria-pressed", "true");
-        document.body.classList.add("filtering");
-        matches = items.filter(el => el.dataset.tags.split(" ").includes(key));
-        items.forEach(el => el.classList.toggle("dim", !matches.includes(el)));
-        goTo(0);
+        const i = key in position ? (position[key] + 1) % list.length : 0;
+        Object.keys(position).forEach(k => { if (k !== key) delete position[k]; });
+        position[key] = i;
+        const el = list[i];
+        spotlight(el, chip);
+        const title = el.querySelector("h3").textContent;
+        status.textContent = chip.textContent + ": " + title + " (" + (i + 1) + " of " + list.length + ")";
       });
     });
   })();
